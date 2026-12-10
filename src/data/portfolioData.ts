@@ -121,11 +121,34 @@ export const educationExperience: EducationExperienceItem[] = [
 
 export const projects: ProjectItem[] = [
   {
+    id: "ain",
+    title: "AIN (Association of International NGOs)",
+    image: "/Projects-img/AIN.avif",
+    github: "",
+    live: "https://ain-digitalization-stage.k8s.yipl.com.np/login",
+    category: "NGO",
+    tags: [
+      "React.js",
+      "TypeScript",
+      "shadcn/ui",
+      "Radix UI",
+      "Leaflet.js",
+      "Recharts",
+      "TanStack Query",
+      "TanStack Router",
+    ],
+    year: "2025-26",
+    role: "Frontend Developer",
+    info: "A centralized digitalization and data management platform for the Association of International NGOs in Nepal (AIN), featuring role-based portals, project mapping, and member analytics.",
+    description:
+      "A comprehensive digitalization platform built for the Association of International NGOs in Nepal (AIN) to streamline member coordination, reporting, and nationwide development tracking. As a Frontend Developer, I engineered a modular, role-based access control (RBAC) architecture supporting distinct workflows across multiple user roles—including AIN Secretariat/Admins, Steering Committee members, Working Group leads, and individual Member INGOs. Utilizing React, TypeScript, shadcn/ui, and Radix UI, I developed accessible, data-intensive interfaces across core modules such as member directory management, annual reporting, thematic working groups, event coordination, and resource sharing. To visualize INGO presence and sector impact across Nepal's seven provinces, I integrated interactive geospatial maps with Leaflet.js and analytical dashboards with Recharts, backed by TanStack Query and TanStack Router for seamless state synchronization and type-safe navigation.",
+  },
+  {
     id: "atfm",
     title: "ATFM (Air Traffic Flow Management)",
     image: "/Projects-img/ATFM-A-CDM-cover.avif",
-    github: "https://github.com/sauravsharma/infosnap",
-    live: "https://infosnap.dev",
+    github: "",
+    live: "https://acdm.tiairport.com.np/auth/login",
     category: "Aviation",
     tags: [
       "React.js",
