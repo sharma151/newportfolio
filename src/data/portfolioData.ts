@@ -7,6 +7,13 @@ export interface EducationExperienceItem {
   institution?: string;
 }
 
+export interface ProjectScreenshot {
+  src: string;
+  alt: string;
+  caption?: string;
+  isPlaceholder?: boolean;
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
@@ -19,6 +26,15 @@ export interface ProjectItem {
   year: string;
   role: string;
   description: string;
+  problem?: string;
+  architecture?: string[];
+  outcomes?: string[];
+  screenshots?: ProjectScreenshot[];
+  demoCredentials?: {
+    note: string;
+    username?: string;
+    password?: string;
+  };
 }
 
 export interface MediumArticle {
@@ -44,15 +60,17 @@ export interface SocialLink {
 
 export const siteConfig = {
   name: "Saurav Sharma",
-  title: "Frontend Developer",
+  title: "Frontend Engineer · React, TypeScript & Next.js",
   tagline:
-    "Crafting immersive digital experiences at the intersection of design, motion, and engineering.",
+    "2+ years building production enterprise platforms, real-time data interfaces, and accessible design systems with React, Next.js, and TypeScript.",
+  availability: "Open to Frontend Engineer roles",
+  siteUrl: "https://your-domain.com", // TODO: Update with your production domain for SEO/OpenGraph
   email: "sharmasaurav150503@gmail.com",
-  location: "India",
+  location: "India / Remote", // TODO: Confirm preferred location/relocation status
   resumeUrl: "/resume/saurav-sharma-resume.pdf",
   githubUsername: "sharma151",
   profileImage: "/avatar.png",
-  whatsappNumber: "8873274641", // Add your WhatsApp number here without the '+' sign
+  whatsappNumber: "8873274641",
 };
 
 export const socialLinks: SocialLink[] = [
@@ -141,7 +159,36 @@ export const projects: ProjectItem[] = [
     role: "Frontend Developer",
     info: "A centralized digitalization and data management platform for the Association of International NGOs in Nepal (AIN), featuring role-based portals, project mapping, and member analytics.",
     description:
-      "A comprehensive digitalization platform built for the Association of International NGOs in Nepal (AIN) to streamline member coordination, reporting, and nationwide development tracking. As a Frontend Developer, I engineered a modular, role-based access control (RBAC) architecture supporting distinct workflows across multiple user roles—including AIN Secretariat/Admins, Steering Committee members, Working Group leads, and individual Member INGOs. Utilizing React, TypeScript, shadcn/ui, and Radix UI, I developed accessible, data-intensive interfaces across core modules such as member directory management, annual reporting, thematic working groups, event coordination, and resource sharing. To visualize INGO presence and sector impact across Nepal's seven provinces, I integrated interactive geospatial maps with Leaflet.js and analytical dashboards with Recharts, backed by TanStack Query and TanStack Router for seamless state synchronization and type-safe navigation.",
+      "A comprehensive digitalization platform built for the Association of International NGOs in Nepal (AIN) to streamline member coordination, reporting, and nationwide development tracking.",
+    problem:
+      "AIN member organizations previously relied on disconnected spreadsheets and manual reporting across 7 provinces, creating visibility gaps for Secretariat admins and working group leads.",
+    architecture: [
+      "Engineered a modular Role-Based Access Control (RBAC) UI supporting distinct workflows for Secretariat Admins, Steering Committee members, Working Group leads, and Member INGOs.",
+      "Used TanStack Router for type-safe nested routing and TanStack Query for synchronized server-state caching and optimistic mutations.",
+      "Built accessible, data-dense interfaces with shadcn/ui and Radix UI across member directories, annual reporting, and event coordination modules.",
+      "Integrated interactive provincial geospatial maps with Leaflet.js and sector analytics dashboards with Recharts.",
+    ],
+    outcomes: [
+      "[TODO: Add measurable outcome, e.g., Centralized reporting across N+ member INGOs and 7 provinces]",
+      "[TODO: Add performance/UX metric, e.g., Reduced manual report compilation time by X%]",
+    ],
+    demoCredentials: {
+      note: "Staging portal requires authentication. [TODO: Add guest demo credentials if available, or refer to screenshots below.]",
+    },
+    screenshots: [
+      {
+        src: "/Projects-img/AIN.avif",
+        alt: "AIN dashboard overview",
+        caption: "[TODO: Replace with annotated dashboard screenshot]",
+        isPlaceholder: true,
+      },
+      {
+        src: "/Projects-img/AIN.avif",
+        alt: "AIN provincial Leaflet map and analytics",
+        caption: "[TODO: Add geospatial map & Recharts view screenshot]",
+        isPlaceholder: true,
+      },
+    ],
   },
   {
     id: "atfm",
@@ -163,7 +210,36 @@ export const projects: ProjectItem[] = [
     role: "Frontend Developer",
     info: "Real-time air traffic flow and flight scheduling platform featuring live AMHS data streams, weather forecasts, and regional Ground Delay Programs (GDP).",
     description:
-      "An enterprise-grade real-time system designed to modernize airport operations and minimize airborne delays at TIA by addressing key stakeholder pain points. As a frontend developer on the team, my key responsibilities centered around full UI development and engineering complex data interfaces. I utilized Ant Design to build a clean, highly accessible user experience capable of handling large-scale data virtualization. To support real-time situational awareness, I integrated Server-Sent Events (SSE) for instant flight updates and notification streaming, alongside dynamic graphs and maps powered by Recharts and Leaflet.js. The platform ingests live flight messages from the Aeronautical Message Handling System (AMHS) to calculate exact flight timings, incorporate weather forecasts, and implement a Ground Delay Program (GDP) tailored for regional airports across Nepal.",
+      "An enterprise-grade real-time system designed to modernize airport operations and minimize airborne delays at Tribhuvan International Airport (TIA) by unifying live flight messages, weather telemetry, and Ground Delay Programs.",
+    problem:
+      "Air traffic controllers and airport stakeholders needed sub-second situational awareness of live Aeronautical Message Handling System (AMHS) flight messages and Ground Delay Program (GDP) slot allocations without manual polling or UI lag on large flight tables.",
+    architecture: [
+      "Integrated Server-Sent Events (SSE) over WebSockets for lightweight, auto-reconnecting one-way live flight telemetry and alert streaming.",
+      "Engineered high-density flight schedule tables and data virtualization in Ant Design to handle continuous live updates without main-thread jank.",
+      "Combined TanStack Query cache invalidation with SSE event handlers to keep regional airport GDP calculations and weather overlays synchronized.",
+      "Built live operational charts and airspace/airport visualizations using Recharts and Leaflet.js.",
+    ],
+    outcomes: [
+      "[TODO: Add measurable outcome, e.g., Delivered real-time flight message updates under Xms latency]",
+      "[TODO: Add operational impact, e.g., Deployed for airport operations across regional airports in Nepal]",
+    ],
+    demoCredentials: {
+      note: "Production aviation portal is access-restricted. [TODO: Add non-sensitive screenshots or short video walkthrough link.]",
+    },
+    screenshots: [
+      {
+        src: "/Projects-img/ATFM-A-CDM-cover.avif",
+        alt: "ATFM live flight operations interface",
+        caption: "[TODO: Add live flight schedule & SSE stream screenshot]",
+        isPlaceholder: true,
+      },
+      {
+        src: "/Projects-img/ATFM-A-CDM-cover.avif",
+        alt: "ATFM Ground Delay Program analytics",
+        caption: "[TODO: Add GDP timeline / Recharts visualization screenshot]",
+        isPlaceholder: true,
+      },
+    ],
   },
   {
     id: "plgsp-mis",
@@ -190,7 +266,37 @@ export const projects: ProjectItem[] = [
     role: "Frontend Developer",
     info: "Decentralized governance operations and reporting dashboard featuring dynamic form engines, granular RBAC, and real-time results frameworks.",
     description:
-      "A scalable enterprise Single Page Application built for the Provincial and Local Governance Support Programme (PLGSP) to eliminate data fragmentation across regional governance tiers. Engineered following a feature-sliced design pattern with React 18, TypeScript, and Vite, the platform centralizes activities, results tracking, capital budget monitoring, and beneficiary registries into a unified portal. Key frontend contributions include architecting a granular Role-Based Access Control (RBAC) system integrated with React Router v7 loaders to restrict route access and component-level permissions, implementing dynamic form-builder workflows using React Hook Form and Zod, and synchronizing complex server state via TanStack Query and Zustand. The platform enforces standardized data collection from local administrative levels while providing audit trails, AI token monitoring, and export-ready reporting engines.",
+      "A scalable enterprise Single Page Application built for the Provincial and Local Governance Support Programme (PLGSP) to eliminate data fragmentation across regional governance tiers.",
+    problem:
+      "Regional and local administrative units lacked standardized data collection for capital budgets, beneficiary registries, and results tracking—leading to fragmented spreadsheets and inconsistent audit trails.",
+    architecture: [
+      "Structured the SPA using Feature-Sliced Design (React 18, TypeScript, Vite) to isolate domain modules and prevent cross-feature coupling.",
+      "Integrated granular Role-Based Access Control (RBAC) into React Router v7 loaders so unauthorized routes abort before rendering, paired with component-level permission guards.",
+      "Separated server state (TanStack Query for normalized caching and background refetching) from ephemeral UI/wizard state (Zustand).",
+      "Built dynamic schema-driven form-builder workflows with React Hook Form and Zod for end-to-end type safety and standardized local-tier validation.",
+    ],
+    outcomes: [
+      "Protected critical RBAC and reporting workflows with automated unit tests (Vitest) and E2E suites (Playwright).",
+      "[TODO: Add metric, e.g., Standardized reporting across N+ local administrative units]",
+      "[TODO: Add metric, e.g., Reduced form validation errors / bundle size by X%]",
+    ],
+    demoCredentials: {
+      note: "Enterprise governance portal requires assigned credentials. [TODO: Add guest login or annotated walkthrough screenshots.]",
+    },
+    screenshots: [
+      {
+        src: "/Projects-img/plgsp-mis-cover.avif",
+        alt: "PLGSP MIS dashboard and results framework",
+        caption: "[TODO: Add RBAC / Results Framework screenshot]",
+        isPlaceholder: true,
+      },
+      {
+        src: "/Projects-img/plgsp-mis-cover.avif",
+        alt: "PLGSP MIS dynamic form builder",
+        caption: "[TODO: Add dynamic Zod form-builder screenshot]",
+        isPlaceholder: true,
+      },
+    ],
   },
   {
     id: "secure-next-admission",
@@ -198,7 +304,7 @@ export const projects: ProjectItem[] = [
     image: "/Projects-img/securenextadmission.avif",
     github: "https://github.com/sharma151/securenextadmission",
     live: "https://securenextadmission.com",
-    category: " Consultation & EdTech",
+    category: "Consultation & EdTech",
     tags: [
       "Next.js",
       "TypeScript",
@@ -211,7 +317,25 @@ export const projects: ProjectItem[] = [
     role: "Frontend Developer",
     info: "A scalable educational consultation platform empowering students to explore top medical, engineering, and management colleges and secure direct admission guidance.",
     description:
-      "A production-ready consultation agency platform designed to streamline college discovery and admission workflows for students looking into medical, engineering, and management domains. As the frontend developer, I built the entire interface using Next.js, implementing standard modular code patterns engineered for future scalability and maintenance. The UI leverages Shadcn UI and Tailwind CSS to deliver a polished, high-performance, and fully responsive user experience. I integrated Email.js to handle complex contact and consultation forms seamlessly, alongside robust on-page SEO strategies to maximize the platform's visibility and organic reach.",
+      "A production-ready consultation agency platform designed to streamline college discovery and admission workflows for students looking into medical, engineering, and management domains.",
+    problem:
+      "Prospective students struggled to compare medical, engineering, and management admission options and submit structured counseling inquiries on mobile devices.",
+    architecture: [
+      "Built with Next.js App Router, TypeScript, and Shadcn UI for fast server-rendered pages and accessible form components.",
+      "Implemented structured on-page SEO metadata and semantic landing sections for college discovery.",
+      "Integrated Email.js consultation workflows with client-side validation and responsive mobile layouts.",
+    ],
+    outcomes: [
+      "[TODO: Add measurable outcome, e.g., Lighthouse Performance/SEO score or lead conversion improvement]",
+    ],
+    screenshots: [
+      {
+        src: "/Projects-img/securenextadmission.avif",
+        alt: "Secure Next Admission landing and college discovery",
+        caption: "[TODO: Add college filter / inquiry flow screenshot]",
+        isPlaceholder: true,
+      },
+    ],
   },
   {
     id: "saurav-furniture",
@@ -225,13 +349,31 @@ export const projects: ProjectItem[] = [
     year: "2026",
     role: "Full Stack Developer",
     description:
-      "An enterprise-grade web platform designed to digitize a custom furniture manufacturing business and streamline B2B/B2C client acquisitions. As the developer, I built a highly responsive, modern interface using Next.js and Tailwind CSS, leaning heavily on shadcn/ui to ensure accessible, clean design patterns. The application showcases the manufacturer's extensive portfolio and premium product catalog with smooth micro-interactions powered by Framer Motion. Key feature implementations include an automated multi-step quotation request engine—allowing users to submit custom dimensions and material preferences—as well as an integrated scheduling system for direct workshop consultations and site measurements.",
+      "An enterprise-grade web platform designed to digitize a custom furniture manufacturing business and streamline B2B/B2C client acquisitions.",
+    problem:
+      "Custom furniture orders required back-and-forth phone calls to capture dimensions, materials, and measurement appointments.",
+    architecture: [
+      "Built a responsive product catalog and showroom using Next.js, TypeScript, Tailwind CSS, and shadcn/ui.",
+      "Engineered a multi-step custom quotation request engine capturing dimensions and material preferences.",
+      "Integrated workshop consultation and site-measurement scheduling flows.",
+    ],
+    outcomes: [
+      "[TODO: Add measurable outcome, e.g., Lighthouse score or quotation completion metric]",
+    ],
+    screenshots: [
+      {
+        src: "/Projects-img/saurav-funiture-cover.avif",
+        alt: "Saurav Furniture product catalog and quote builder",
+        caption: "[TODO: Add multi-step quote builder screenshot]",
+        isPlaceholder: true,
+      },
+    ],
   },
   {
     id: "whatsapp-clone",
     title: "Real-Time Chat Application",
     image:
-      "https://images.unsplash.com/photo-1614741118887-7a4ee193a5fa?w=1200&q=80", // Replace with your actual project screenshot
+      "https://images.unsplash.com/photo-1614741118887-7a4ee193a5fa?w=1200&q=80", // TODO: Replace with actual project screenshot in /public/Projects-img/
     github: "https://github.com/sharma151/message_me_fe",
     // live: "https://chat-clone.dev",
     category: "Full-Stack Web Application",
@@ -248,13 +390,29 @@ export const projects: ProjectItem[] = [
     role: "Full-Stack Developer",
     info: "A full-stack, real-time messaging platform featuring secure authentication, instant individual and group chats, and media sharing.",
     description:
-      "A production-ready communication platform designed to replicate modern instant messaging workflows. As the developer, I built a highly responsive frontend using React and Shadcn/UI components, leveraging TanStack Router for type-safe, nested routing and seamless page transitions. The backend is powered by Node.js and PostgreSQL to manage relational user data, secure authentication, and chat histories. For the core messaging experience, I implemented WebSockets to handle real-time bi-directional communication, enabling instant delivery for individual messages, dynamic group chat creation, active user statuses, and live image uploads, all while maintaining data consistency across connected clients.",
+      "A production-ready communication platform designed to replicate modern instant messaging workflows with bi-directional WebSocket messaging and relational persistence.",
+    problem:
+      "Needed low-latency bi-directional messaging, group chat state synchronization, and presence indicators backed by relational persistence.",
+    architecture: [
+      "Built type-safe nested routes with TanStack Router and accessible UI primitives with Shadcn/UI.",
+      "Implemented WebSockets for real-time 1:1 and group messaging, online presence, and media uploads.",
+      "Backed user auth, message history, and room memberships with Node.js and PostgreSQL.",
+    ],
+    outcomes: ["[TODO: Add measurable outcome or deploy live demo URL]"],
+    screenshots: [
+      {
+        src: "/Projects-img/placeholder-chat.avif",
+        alt: "Real-Time Chat Application interface",
+        caption: "[TODO: Add real chat UI screenshot]",
+        isPlaceholder: true,
+      },
+    ],
   },
   {
     id: "social-media-platform",
     title: "Social Media Platform",
     image:
-      "https://images.unsplash.com/photo-1665470909905-129dada26242?q=80&w=1112&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://images.unsplash.com/photo-1665470909905-129dada26242?q=80&w=1112&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", // TODO: Replace with actual project screenshot
     github: "https://github.com/sharma151/Socialmedia_APP",
     // live: "https://social-connect.dev",
     category: "Web Application",
@@ -263,12 +421,25 @@ export const projects: ProjectItem[] = [
     role: "Frontend Developer",
     info: "A dynamic social networking frontend featuring full CRUD functionality for posts, engagement interactions, and detailed user profile customization.",
     description:
-      "A responsive social media interface designed to handle core community-building interactions. Built using pure React JSX components and styled entirely with Tailwind CSS, the application focuses on clean UI states and fluid layouts. Key responsibilities included implementing full CRUD functionality for user feeds, allowing users to seamlessly create, read, and delete posts. I engineered the interactive engagement features, including dynamic like/dislike toggles, and developed comprehensive profile management tools that enable users to upload and update both profile avatars and cover images. State management and efficient data synchronized views were handled using TanStack tools to ensure a smooth, lag-free user experience during feed interactions.",
+      "A responsive social media interface designed to handle core community-building interactions, optimistic feed updates, and profile media management.",
+    architecture: [
+      "Used TanStack Query for feed caching, optimistic like/dislike toggles, and CRUD synchronization.",
+      "Built profile avatar and cover image upload flows with responsive Tailwind CSS layouts.",
+    ],
+    outcomes: ["[TODO: Add measurable outcome or deploy live demo URL]"],
+    screenshots: [
+      {
+        src: "/Projects-img/placeholder-social.avif",
+        alt: "Social Media Platform feed",
+        caption: "[TODO: Add feed and profile customization screenshot]",
+        isPlaceholder: true,
+      },
+    ],
   },
   {
     id: "infosnap",
     title: "InfoSnap Generator Hub",
-    image: "/Projects-img/infosnap-cover.avif", // Replace with your actual project screenshot
+    image: "/Projects-img/infosnap-cover.avif",
     github: "https://github.com/sharma151/Businesscard-Generator",
     live: "https://businesscard-generator.vercel.app/",
     category: "Web Application",
@@ -283,13 +454,28 @@ export const projects: ProjectItem[] = [
     role: "Frontend Developer",
     info: "A versatile data-to-asset generation utility for creating custom QR codes, barcodes, and downloadable digital business cards using React Context API.",
     description:
-      "A versatile utility hub designed to transform user inputs into scannable assets and professional identifiers instantly. Built using React and structured with modular Sass/SCSS, the application leverages the React Context API to manage global state across complex input forms, dynamic layouts, and real-time generation previews. As the developer, I integrated dedicated barcode and QR code packages to handle instantaneous data parsing and rendering. To deliver a seamless user experience, I engineered layout customization options for digital business cards and implemented file exporting mechanisms that convert live JSX elements into high-resolution PNG images or print-ready PDF downloads directly from the browser.",
+      "A client-side utility hub that transforms user inputs into scannable QR/barcode assets and print-ready digital business cards directly in the browser.",
+    architecture: [
+      "Centralized multi-layout form state and live preview synchronization using React Context API.",
+      "Implemented browser-side DOM-to-PNG and print-ready PDF export pipelines.",
+    ],
+    outcomes: [
+      "[TODO: Add measurable outcome, e.g., Zero-backend client-side PNG/PDF export]",
+    ],
+    screenshots: [
+      {
+        src: "/Projects-img/infosnap-cover.avif",
+        alt: "InfoSnap Generator Hub preview",
+        caption: "[TODO: Add QR/barcode & card export screenshot]",
+        isPlaceholder: true,
+      },
+    ],
   },
   {
     id: "task-scheduler",
     title: "Date-Driven Task Scheduler",
     image:
-      "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=1200&q=80",
+      "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=1200&q=80", // TODO: Replace with actual project screenshot
     github: "https://github.com/sharma151/Task-schedular",
     live: "https://tasksschedular.vercel.app/",
     category: "Web Application",
@@ -303,58 +489,21 @@ export const projects: ProjectItem[] = [
     role: "Frontend Developer",
     info: "A type-safe productivity application featuring dynamic calendar rendering and full CRUD capabilities for date-specific task organization.",
     description:
-      "A productivity application engineered to streamline daily workflows through date-specific task management. Developed entirely with TypeScript and structured for high maintainability, the platform leverages React to handle complex interactive calendar states and timeline views. I built a clean, minimalist UI using Tailwind CSS, ensuring complete visual responsiveness across desktop and mobile devices. Key technical implementations included developing full CRUD functionality—allowing users to seamlessly create, read, edit, delete, and persist tasks—alongside a robust state engine that aligns scheduling data with precise date contexts for reliable data accuracy.",
-  },
-  {
-    id: "modern-calculator",
-    title: "Interactive Web Calculator",
-    image:
-      "https://images.unsplash.com/photo-1643894333833-d0be51338dd3?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", // Replace with your actual project screenshot
-    github: "https://github.com/sharma151/web-calc",
-    // live: "https://calculator.dev",
-    category: "Web Application",
-    tags: ["JavaScript (ES6+)", "HTML5", "CSS3 / Flexbox", "UI/UX Design"],
-    year: "2022",
-    role: "Frontend Developer",
-    info: "A sleek, responsive mathematical utility featuring dynamic input handling and smooth mathematical evaluation.",
-    description:
-      "A clean, responsive mathematical utility designed to provide a highly interactive client-side execution experience. Built using semantic HTML5 and vanilla JavaScript (ES6+), the application implements an immediate-execution logic engine to evaluate basic arithmetic operations reliably. I engineered the user interface utilizing modern CSS layouts like Flexbox and Grid to guarantee fluid scalability across varying screen sizes. The development focused on crafting a polished user experience, incorporating intuitive button active states, input validation to handle edge cases gracefully, and continuous display updates for seamless interaction.",
-  },
-  {
-    id: "weather-tracker",
-    title: "Real-Time Weather Tracker",
-    image:
-      "https://images.unsplash.com/photo-1592210454359-9043f067919b?w=1200&q=80", // Replace with your actual project screenshot
-    // github: "https://github.com/sauravsharma/weather-app",
-    // live: "https://weather-vision.dev",
-    category: "Web Application",
-    tags: [
-      "JavaScript (ES6+)",
-      "Asynchronous Fetch API",
-      "JSON Data Parsing",
-      "HTML5 / CSS3",
+      "A productivity application engineered with React and TypeScript to manage date-indexed tasks, timeline views, and persistent CRUD workflows.",
+    architecture: [
+      "Built a strongly typed date-context state engine in TypeScript for calendar and timeline synchronization.",
+      "Implemented full CRUD persistence and responsive Tailwind CSS views.",
     ],
-    year: "2021",
-    role: "Frontend Developer",
-    info: "A responsive weather application utilizing asynchronous API integration to deliver real-time atmospheric forecasts and current conditions.",
-    description:
-      "A clean, responsive weather forecast application designed to demonstrate seamless third-party data integration and asynchronous frontend architecture. Built using vanilla JavaScript (ES6+), semantic HTML5, and modern CSS layouts, the application connects to a public weather API using the Fetch API to retrieve live, location-based meteorological data. I engineered the asynchronous data flow to handle network states gracefully, parse JSON payloads efficiently, and instantly update the DOM with current temperatures, wind speeds, and regional forecast matrices. Special attention was paid to creating an intuitive user interface that shifts visually to present up-to-date atmospheric conditions across mobile and desktop displays.",
+    outcomes: ["[TODO: Add measurable outcome or key technical takeaway]"],
+    screenshots: [
+      {
+        src: "/Projects-img/placeholder-scheduler.avif",
+        alt: "Date-Driven Task Scheduler calendar view",
+        caption: "[TODO: Add calendar & task timeline screenshot]",
+        isPlaceholder: true,
+      },
+    ],
   },
-  // {
-  //   id: "devflow",
-  //   title: "DevFlow",
-  //   image:
-  //     "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80",
-  //   github: "https://github.com/sauravsharma/devflow",
-  //   live: "https://devflow.io",
-  //   info: "Developer workflow automation platform with AI-assisted code review and deployment pipelines.",
-  //   category: "Developer Tools",
-  //   tags: ["React", "Node.js", "GraphQL", "Tailwind"],
-  //   year: "2024",
-  //   role: "Full-Stack Engineer",
-  //   description:
-  //     "DevFlow streamlines the entire development lifecycle from PR to production. Features include AI-powered code review suggestions, visual deployment pipelines, and a collaborative debugging workspace. The frontend leverages optimistic UI patterns and real-time collaboration via CRDTs.",
-  // },
 ];
 
 export const featuredProjectIds: string[] = [

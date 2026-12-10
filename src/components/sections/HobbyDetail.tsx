@@ -5,7 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
-import { Button } from "@/components/ui/Button";
+import { buttonVariants } from "@/components/ui/Button";
 import type { HobbyDetail as HobbyDetailType } from "@/data/portfolioData";
 import { gsap, registerScrollTrigger } from "@/hooks/useScrollTrigger";
 
@@ -59,18 +59,28 @@ export function HobbyDetail({ hobby }: HobbyDetailProps) {
   );
 
   return (
-    <article ref={containerRef} className="min-h-screen px-6 py-24 lg:px-12">
+    <article
+      ref={containerRef}
+      className="min-h-screen px-6 pb-24 pt-32 lg:px-12"
+    >
       <div className="mx-auto max-w-4xl">
-        <div className="mt-7 md:mt-0 mb-12">
-          <Link href="/about" data-cursor="interactive">
-            <Button variant="ghost" className="gap-2 -ml-4">
-              <ArrowLeft className="h-4 w-4" />
-              Back to About
-            </Button>
+        <div className="mb-8 md:mb-12">
+          <Link
+            href="/about"
+            className={buttonVariants({
+              variant: "ghost",
+              className: "-ml-4 gap-2",
+            })}
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            Back to About
           </Link>
         </div>
 
-        <header ref={heroRef} className="relative aspect-[21/9] w-full overflow-hidden rounded-3xl bg-muted">
+        <header
+          ref={heroRef}
+          className="relative aspect-[21/9] w-full overflow-hidden rounded-3xl bg-muted"
+        >
           <Image
             src={hobby.coverImage}
             alt={hobby.title}
@@ -98,11 +108,14 @@ export function HobbyDetail({ hobby }: HobbyDetailProps) {
               {hobby.id === "photography" ? "Gallery" : "Highlights"}
             </h2>
             {hobby.id === "photography" ? (
-              <div ref={highlightsRef} className="mt-8 grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 md:auto-rows-[300px]">
+              <div
+                ref={highlightsRef}
+                className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 md:auto-rows-[300px] md:grid-cols-3"
+              >
                 {hobby.highlights.map((highlight, index) => (
                   <div
                     key={index}
-                    className={`group relative overflow-hidden rounded-2xl bg-muted min-h-[250px] md:min-h-0 ${highlight.className || ""}`}
+                    className={`group relative min-h-[250px] overflow-hidden rounded-2xl bg-muted md:min-h-0 ${highlight.className || ""}`}
                   >
                     {highlight.image && (
                       <Image
@@ -113,10 +126,18 @@ export function HobbyDetail({ hobby }: HobbyDetailProps) {
                       />
                     )}
                     {(highlight.description || highlight.title) && (
-                      <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-6 text-center">
+                      <div className="absolute inset-0 flex items-center justify-center bg-black/60 p-6 text-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                         <div>
-                          {highlight.title && <h3 className="text-white font-semibold mb-2">{highlight.title}</h3>}
-                          {highlight.description && <p className="text-white/90 text-sm">{highlight.description}</p>}
+                          {highlight.title && (
+                            <h3 className="mb-2 font-semibold text-white">
+                              {highlight.title}
+                            </h3>
+                          )}
+                          {highlight.description && (
+                            <p className="text-sm text-white/90">
+                              {highlight.description}
+                            </p>
+                          )}
                         </div>
                       </div>
                     )}
@@ -124,7 +145,10 @@ export function HobbyDetail({ hobby }: HobbyDetailProps) {
                 ))}
               </div>
             ) : (
-              <div ref={highlightsRef} className="mt-8 grid gap-8 sm:grid-cols-2">
+              <div
+                ref={highlightsRef}
+                className="mt-8 grid gap-8 sm:grid-cols-2"
+              >
                 {hobby.highlights.map((highlight, index) => (
                   <div
                     key={index}
@@ -140,7 +164,11 @@ export function HobbyDetail({ hobby }: HobbyDetailProps) {
                         />
                       </div>
                     )}
-                    {highlight.title && <h3 className="text-xl font-semibold">{highlight.title}</h3>}
+                    {highlight.title && (
+                      <h3 className="text-xl font-semibold">
+                        {highlight.title}
+                      </h3>
+                    )}
                     {highlight.description && (
                       <p className="mt-2 leading-relaxed text-muted-foreground">
                         {highlight.description}

@@ -22,6 +22,9 @@ export function FeaturedProjects() {
   useGSAP(
     () => {
       registerScrollTrigger();
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+      }
       const cards = sectionRef.current?.querySelectorAll("[data-project-card]");
 
       if (!cards) return;
@@ -94,9 +97,6 @@ export function FeaturedProjects() {
                   src={project.image}
                   alt={project.title}
                   fill
-                  quality={100}
-                  priority
-                  unoptimized
                   className="object-cover transition-transform duration-700 ease-premium group-hover:scale-105"
                   sizes={
                     index === 0

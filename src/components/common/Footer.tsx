@@ -75,9 +75,9 @@ export function Footer() {
           </div>
 
           <div data-footer-reveal>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
               Navigation
-            </h3>
+            </h2>
             <ul className="mt-4 space-y-3" role="list">
               {["Home", "About", "Projects", "Resume"].map((item) => (
                 <li key={item}>
@@ -98,9 +98,9 @@ export function Footer() {
           </div>
 
           <div data-footer-reveal>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
               Connect
-            </h3>
+            </h2>
             <ul className="mt-4 flex flex-wrap gap-3" role="list">
               {socialLinks.map((link) => {
                 const Icon = iconMap[link.name];

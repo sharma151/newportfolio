@@ -137,8 +137,9 @@ export function ContactForm() {
 
   return (
     <section
+      id="contact"
       ref={sectionRef}
-      className="border-t border-border px-6 py-24 lg:px-8"
+      className="scroll-mt-20 border-t border-border px-6 py-24 lg:px-8"
       aria-labelledby="contact-heading"
     >
       <div ref={contentRef} className="mx-auto max-w-6xl">
@@ -157,7 +158,7 @@ export function ContactForm() {
         <div className="grid gap-8 lg:grid-cols-5 lg:gap-12">
           {/* Info panel */}
           <aside className="lg:col-span-2">
-            <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-8">
+            <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-6 sm:p-8">
               <div
                 className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-accent/10 blur-3xl"
                 aria-hidden="true"
@@ -167,7 +168,7 @@ export function ContactForm() {
                 <div>
                   <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-500">
                     <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
-                    Available for freelance
+                    {siteConfig.availability}
                   </span>
                   <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
                     Whether you have a project in mind, want to collaborate, or
@@ -190,7 +191,7 @@ export function ContactForm() {
                       <a
                         href={`mailto:${siteConfig.email}`}
                         data-cursor="interactive"
-                        className="text-sm font-medium text-foreground transition-colors hover:text-accent"
+                        className="break-all text-sm font-medium text-foreground transition-colors hover:text-accent"
                       >
                         {siteConfig.email}
                       </a>
@@ -284,7 +285,7 @@ export function ContactForm() {
               <form
                 onSubmit={handleSubmit}
                 className={cn(
-                  "rounded-3xl border border-border bg-card p-8 sm:p-10",
+                  "rounded-3xl border border-border bg-card p-6 sm:p-10",
                   "shadow-sm"
                 )}
                 noValidate
@@ -304,7 +305,7 @@ export function ContactForm() {
                     error={errors.firstname}
                     placeholder="Enter first name"
                     required
-                    autoComplete="name"
+                    autoComplete="given-name"
                   />
                   <Input
                     label="Last Name"

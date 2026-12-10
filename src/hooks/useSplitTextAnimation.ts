@@ -27,6 +27,10 @@ export function useSplitTextAnimation(
       const container = containerRef.current;
       if (!container) return;
 
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+      }
+
       const charElements =
         container.querySelectorAll<HTMLElement>("[data-char]");
 

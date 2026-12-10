@@ -22,6 +22,10 @@ export function useStaggerReveal<T extends HTMLElement>(
       const container = containerRef.current;
       if (!container) return;
 
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+      }
+
       const items = container.querySelectorAll<HTMLElement>("[data-reveal]");
 
       gsap.fromTo(
