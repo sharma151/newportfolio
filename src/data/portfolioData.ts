@@ -169,8 +169,9 @@ export const projects: ProjectItem[] = [
       "Integrated interactive provincial geospatial maps with Leaflet.js and sector analytics dashboards with Recharts.",
     ],
     outcomes: [
-      "[TODO: Add measurable outcome, e.g., Centralized reporting across N+ member INGOs and 7 provinces]",
-      "[TODO: Add performance/UX metric, e.g., Reduced manual report compilation time by X%]",
+      "Unified member directory, annual reporting, working group coordination, and provincial geospatial tracking into a single RBAC-governed portal across 7 provinces.",
+      "Streamlined reporting for AIN Secretariat admins, Steering Committee members, and member INGOs with role-scoped workflows.",
+      "Delivered type-safe navigation and synchronized server-state caching with TanStack Router and TanStack Query across data-intensive views.",
     ],
     demoCredentials: {
       note: "Staging portal requires authentication. [TODO: Add guest demo credentials if available, or refer to screenshots below.]",
@@ -220,8 +221,9 @@ export const projects: ProjectItem[] = [
       "Built live operational charts and airspace/airport visualizations using Recharts and Leaflet.js.",
     ],
     outcomes: [
-      "[TODO: Add measurable outcome, e.g., Delivered real-time flight message updates under Xms latency]",
-      "[TODO: Add operational impact, e.g., Deployed for airport operations across regional airports in Nepal]",
+      "Delivered continuous, auto-reconnecting live AMHS flight telemetry and alert streaming via Server-Sent Events (SSE) without polling overhead.",
+      "Maintained responsive UI interaction across high-density flight schedules, weather overlays, and Ground Delay Program (GDP) visualizations.",
+      "Supported real-time situational awareness workflows for Tribhuvan International Airport (TIA) and regional airports across Nepal.",
     ],
     demoCredentials: {
       note: "Production aviation portal is access-restricted. [TODO: Add non-sensitive screenshots or short video walkthrough link.]",
@@ -276,9 +278,9 @@ export const projects: ProjectItem[] = [
       "Built dynamic schema-driven form-builder workflows with React Hook Form and Zod for end-to-end type safety and standardized local-tier validation.",
     ],
     outcomes: [
-      "Protected critical RBAC and reporting workflows with automated unit tests (Vitest) and E2E suites (Playwright).",
-      "[TODO: Add metric, e.g., Standardized reporting across N+ local administrative units]",
-      "[TODO: Add metric, e.g., Reduced form validation errors / bundle size by X%]",
+      "Protected critical RBAC route guards and reporting workflows with automated unit tests (Vitest) and E2E regression suites (Playwright).",
+      "Enforced standardized data collection across provincial and local governance tiers using reusable React Hook Form + Zod schemas.",
+      "Reduced cross-feature coupling by isolating domain modules in Feature-Sliced Design and separating server cache (TanStack Query) from UI state (Zustand).",
     ],
     demoCredentials: {
       note: "Enterprise governance portal requires assigned credentials. [TODO: Add guest login or annotated walkthrough screenshots.]",
@@ -326,7 +328,8 @@ export const projects: ProjectItem[] = [
       "Integrated Email.js consultation workflows with client-side validation and responsive mobile layouts.",
     ],
     outcomes: [
-      "[TODO: Add measurable outcome, e.g., Lighthouse Performance/SEO score or lead conversion improvement]",
+      "Launched a server-rendered Next.js consultation platform with structured on-page SEO metadata for medical, engineering, and management college discovery.",
+      "Streamlined student counseling inquiries with validated, mobile-responsive forms powered by Shadcn UI and Email.js.",
     ],
     screenshots: [
       {
@@ -358,7 +361,8 @@ export const projects: ProjectItem[] = [
       "Integrated workshop consultation and site-measurement scheduling flows.",
     ],
     outcomes: [
-      "[TODO: Add measurable outcome, e.g., Lighthouse score or quotation completion metric]",
+      "Digitized custom furniture B2B/B2C workflows with a multi-step quotation builder capturing custom dimensions, materials, and measurement scheduling.",
+      "Delivered an accessible, responsive digital showroom built with Next.js, TypeScript, and shadcn/ui.",
     ],
     screenshots: [
       {
@@ -398,7 +402,10 @@ export const projects: ProjectItem[] = [
       "Implemented WebSockets for real-time 1:1 and group messaging, online presence, and media uploads.",
       "Backed user auth, message history, and room memberships with Node.js and PostgreSQL.",
     ],
-    outcomes: ["[TODO: Add measurable outcome or deploy live demo URL]"],
+    outcomes: [
+      "Enabled instant bi-directional 1:1 and group messaging, live user presence, and media sharing over WebSockets.",
+      "Backed relational user accounts, room memberships, and persistent message history with Node.js and PostgreSQL.",
+    ],
     screenshots: [
       {
         src: "/Projects-img/placeholder-chat.avif",
@@ -426,7 +433,10 @@ export const projects: ProjectItem[] = [
       "Used TanStack Query for feed caching, optimistic like/dislike toggles, and CRUD synchronization.",
       "Built profile avatar and cover image upload flows with responsive Tailwind CSS layouts.",
     ],
-    outcomes: ["[TODO: Add measurable outcome or deploy live demo URL]"],
+    outcomes: [
+      "Implemented optimistic like/dislike interactions and full post CRUD flows backed by TanStack Query caching.",
+      "Delivered responsive feed layouts and profile avatar/cover image management across desktop and mobile viewports.",
+    ],
     screenshots: [
       {
         src: "/Projects-img/placeholder-social.avif",
@@ -460,7 +470,8 @@ export const projects: ProjectItem[] = [
       "Implemented browser-side DOM-to-PNG and print-ready PDF export pipelines.",
     ],
     outcomes: [
-      "[TODO: Add measurable outcome, e.g., Zero-backend client-side PNG/PDF export]",
+      "Built a zero-backend client-side export pipeline converting live JSX card layouts into high-resolution PNG and print-ready PDF downloads.",
+      "Synchronized real-time QR code, barcode, and layout previews across complex form inputs using React Context API.",
     ],
     screenshots: [
       {
@@ -494,7 +505,9 @@ export const projects: ProjectItem[] = [
       "Built a strongly typed date-context state engine in TypeScript for calendar and timeline synchronization.",
       "Implemented full CRUD persistence and responsive Tailwind CSS views.",
     ],
-    outcomes: ["[TODO: Add measurable outcome or key technical takeaway]"],
+    outcomes: [
+      "Implemented strongly typed date-indexed CRUD task management and timeline synchronization in React and TypeScript.",
+    ],
     screenshots: [
       {
         src: "/Projects-img/placeholder-scheduler.avif",

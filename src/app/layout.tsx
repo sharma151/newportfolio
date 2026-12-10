@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { CustomCursor } from "@/components/common/CustomCursor";
 import { Footer } from "@/components/common/Footer";
 import { Navbar } from "@/components/common/Navbar";
 import { SmoothScroll } from "@/components/common/SmoothScroll";
@@ -74,6 +75,7 @@ export default function RootLayout({
       >
         <ThemeProvider>
           <SmoothScroll>
+            <CustomCursor />
             <Navbar />
             <main id="main-content" role="main">
               {children}

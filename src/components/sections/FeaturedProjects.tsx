@@ -92,7 +92,10 @@ export function FeaturedProjects() {
               className={`group relative overflow-hidden rounded-2xl border border-border bg-card ${gridLayouts[index] ?? ""}`}
               aria-label={`View project: ${project.title}`}
             >
-              <div className="relative aspect-[4/3] overflow-hidden md:aspect-auto md:h-full md:min-h-[280px]">
+              <div
+                data-cursor="image"
+                className="relative aspect-[4/3] overflow-hidden md:aspect-auto md:h-full md:min-h-[280px]"
+              >
                 <Image
                   src={project.image}
                   alt={project.title}
@@ -104,18 +107,25 @@ export function FeaturedProjects() {
                       : "(max-width: 768px) 100vw, 33vw"
                   }
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/95 via-zinc-950/75 to-zinc-950/15" />
               </div>
 
               <div className="absolute inset-x-0 bottom-0 p-6">
                 <div className="flex items-center gap-2">
-                  <Badge variant="default">{project.category}</Badge>
-                  <span className="text-xs">{project.year}</span>
+                  <Badge
+                    variant="default"
+                    className="border border-white/15 bg-zinc-950/75 text-zinc-100 backdrop-blur-sm"
+                  >
+                    {project.category}
+                  </Badge>
+                  <span className="text-xs font-medium text-zinc-300">
+                    {project.year}
+                  </span>
                 </div>
-                <h3 className="mt-3 text-xl font-semibold text-foreground transition-colors group-hover:text-accent">
+                <h3 className="mt-3 text-xl font-semibold text-white transition-colors group-hover:text-indigo-300">
                   {project.title}
                 </h3>
-                <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">
+                <p className="mt-2 line-clamp-2 text-sm text-zinc-200/90">
                   {project.info}
                 </p>
               </div>

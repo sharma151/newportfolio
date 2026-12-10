@@ -90,11 +90,10 @@ function MagneticBadge({ badge, index }: MagneticBadgeProps) {
     >
       <div ref={badgeRef} data-tech-badge>
         <span
-          className="inline-flex items-center gap-2.5 rounded-full border px-5 py-2.5 backdrop-blur-md transition-all duration-300 hover:scale-105 hover:brightness-110"
+          className="inline-flex items-center gap-2.5 rounded-full border bg-card/85 px-5 py-2.5 shadow-sm backdrop-blur-md transition-all duration-300 hover:scale-105 hover:brightness-105 dark:bg-white/[0.04] dark:shadow-none"
           style={{
             borderColor: `${brand.color}55`,
-            backgroundColor: "rgba(255, 255, 255, 0.04)",
-            boxShadow: `0 0 24px ${brand.glow}, inset 0 1px 0 rgba(255,255,255,0.06)`,
+            boxShadow: `0 4px 20px ${brand.glow}`,
             color: brand.color,
           }}
         >

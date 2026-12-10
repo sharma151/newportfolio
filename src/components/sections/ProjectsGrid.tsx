@@ -173,7 +173,10 @@ export function ProjectsGrid() {
               className="group overflow-hidden rounded-2xl border border-border bg-card transition-all duration-500 hover:border-accent/30 hover:shadow-xl hover:shadow-accent/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               aria-label={`View project: ${project.title}`}
             >
-              <div className="relative aspect-[16/10] overflow-hidden">
+              <div
+                data-cursor="image"
+                className="relative aspect-[16/10] overflow-hidden"
+              >
                 <Image
                   src={project.image}
                   alt={project.title}

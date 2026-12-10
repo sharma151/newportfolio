@@ -49,7 +49,11 @@ export function HeroSection() {
       aria-labelledby="hero-heading"
     >
       <div
-        className="grid-accent absolute inset-0 opacity-100 dark:opacity-55"
+        className="grid-accent absolute inset-0 opacity-75 dark:opacity-55"
+        aria-hidden="true"
+      />
+      <div
+        className="hero-aura pointer-events-none absolute inset-0"
         aria-hidden="true"
       />
 

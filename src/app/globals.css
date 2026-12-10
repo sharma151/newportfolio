@@ -4,31 +4,71 @@
 
 @layer base {
   :root {
-    --background: 250 250 250;
-    --foreground: 9 9 11;
-    --muted: 244 244 245;
-    --muted-foreground: 113 113 122;
-    --border: 228 228 231;
-    --accent: 99 102 241;
-    --accent-foreground: 255 255 255;
+    /* Surface & Ink — Cool Alabaster + Deep Slate */
+    --background: 245 246 248;
+    --foreground: 15 23 42;
+    --muted: 234 236 239;
+    --muted-foreground: 71 85 105;
+    --border: 203 213 225;
     --card: 255 255 255;
-    --card-foreground: 9 9 11;
+    --card-foreground: 15 23 42;
+
+    /* Brand & Interactive — Electric Indigo-Purple */
+    --accent: 99 102 241;
+    --accent-hover: 79 70 229;
+    --accent-soft: 224 231 255;
+    --accent-foreground: 255 255 255;
     --ring: 99 102 241;
-    --cursor-size: 8px;
-    --cursor-ring-size: 40px;
+
+    /* Buttons & Links */
+    --btn-primary-bg: 15 23 42;
+    --btn-primary-fg: 248 250 252;
+    --btn-primary-hover: 79 70 229;
+    --btn-outline-border: 203 213 225;
+    --btn-outline-hover-bg: 234 236 239;
+    --btn-outline-hover-border: 99 102 241;
+    --link-hover: 79 70 229;
+
+    /* Custom Cursor */
+    --cursor-dot: 15 23 42;
+    --cursor-ring: 99 102 241;
+    --cursor-active: 79 70 229;
+    --cursor-image-bg: 99 102 241;
+    --cursor-image-fg: 255 255 255;
   }
 
   .dark {
+    /* Surface & Ink — Deep Obsidian + Crisp Snow */
     --background: 9 9 11;
-    --foreground: 250 250 250;
+    --foreground: 248 250 252;
     --muted: 39 39 42;
     --muted-foreground: 161 161 170;
     --border: 63 63 70;
-    --accent: 129 140 248;
-    --accent-foreground: 9 9 11;
     --card: 24 24 27;
-    --card-foreground: 250 250 250;
+    --card-foreground: 248 250 252;
+
+    /* Brand & Interactive — Luminous Indigo-Purple */
+    --accent: 129 140 248;
+    --accent-hover: 165 180 252;
+    --accent-soft: 49 46 129;
+    --accent-foreground: 9 9 11;
     --ring: 129 140 248;
+
+    /* Buttons & Links */
+    --btn-primary-bg: 248 250 252;
+    --btn-primary-fg: 9 9 11;
+    --btn-primary-hover: 129 140 248;
+    --btn-outline-border: 63 63 70;
+    --btn-outline-hover-bg: 39 39 42;
+    --btn-outline-hover-border: 129 140 248;
+    --link-hover: 129 140 248;
+
+    /* Custom Cursor */
+    --cursor-dot: 248 250 252;
+    --cursor-ring: 129 140 248;
+    --cursor-active: 165 180 252;
+    --cursor-image-bg: 129 140 248;
+    --cursor-image-fg: 9 9 11;
   }
 
   * {
@@ -41,6 +81,21 @@
 
   body {
     @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    body {
+      cursor: none;
+    }
+
+    a,
+    button,
+    [role="button"],
+    input,
+    textarea,
+    select {
+      cursor: none;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -58,18 +113,15 @@
   }
 
   ::selection {
-    @apply bg-accent/30 text-foreground;
+    @apply bg-accent/25 text-foreground;
   }
 
   /* ── Custom Scrollbar ── */
-
-  /* Firefox */
   * {
     scrollbar-width: thin;
     scrollbar-color: rgb(var(--accent)) rgb(var(--muted));
   }
 
-  /* WebKit (Chrome, Edge, Safari) */
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
@@ -81,37 +133,32 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: linear-gradient(
-      180deg,
-      #6366f1,  /* indigo-500 */
-      #a855f7,  /* purple-500 */
-      #ec4899   /* pink-500  */
-    );
+    background: linear-gradient(180deg, #6366f1, #8b5cf6, #a855f7);
     border-radius: 9999px;
     border: 2px solid rgb(var(--background));
     transition: background 0.3s ease;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(
-      180deg,
-      #818cf8,  /* indigo-400 */
-      #c084fc,  /* purple-400 */
-      #f472b6   /* pink-400  */
-    );
+    background: linear-gradient(180deg, #818cf8, #a78bfa, #c084fc);
   }
 
   ::-webkit-scrollbar-thumb:active {
-    background: linear-gradient(
-      180deg,
-      #4f46e5,  /* indigo-600 */
-      #9333ea,  /* purple-600 */
-      #db2777   /* pink-600  */
-    );
+    background: linear-gradient(180deg, #4f46e5, #7c3aed, #9333ea);
   }
 
   ::-webkit-scrollbar-corner {
     background: transparent;
+  }
+}
+
+@layer components {
+  .link-interactive {
+    @apply text-muted-foreground transition-colors duration-200 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+
+  .card-interactive {
+    @apply rounded-2xl border border-border bg-card transition-all duration-300 hover:border-accent/40 hover:shadow-lg hover:shadow-accent/10;
   }
 }
 
@@ -122,12 +169,30 @@
 
   .grid-accent {
     background-image:
-      linear-gradient(to right, rgb(var(--border) / 0.4) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(var(--border) / 0.4) 1px, transparent 1px);
+      linear-gradient(to right, rgb(var(--border) / 0.55) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--border) / 0.55) 1px, transparent 1px);
     background-size: 64px 64px;
   }
 
+  .hero-aura {
+    background:
+      radial-gradient(
+        ellipse 75% 50% at 50% -10%,
+        rgb(var(--accent) / 0.14),
+        transparent 70%
+      ),
+      radial-gradient(
+        circle at 85% 75%,
+        rgba(139, 92, 246, 0.08),
+        transparent 55%
+      );
+  }
+
+  .dark .hero-aura {
+    background: none;
+  }
+
   .gradient-text {
-    @apply bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-indigo-600 via-violet-500 to-purple-500 bg-clip-text text-transparent dark:from-indigo-400 dark:via-violet-400 dark:to-purple-400;
   }
 }

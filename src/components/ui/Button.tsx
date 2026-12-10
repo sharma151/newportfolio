@@ -7,10 +7,12 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variantStyles: Record<NonNullable<ButtonProps["variant"]>, string> = {
-  primary: "bg-foreground text-background hover:bg-foreground/90 shadow-sm",
-  secondary: "bg-muted text-foreground hover:bg-muted/80",
-  ghost: "bg-transparent text-foreground hover:bg-muted",
-  outline: "border border-border bg-transparent text-foreground hover:bg-muted",
+  primary:
+    "bg-btn-primary text-btn-primary-fg shadow-sm hover:bg-btn-primary-hover hover:text-accent-foreground",
+  secondary: "bg-muted text-foreground hover:bg-accent-soft hover:text-accent",
+  ghost: "bg-transparent text-foreground hover:bg-muted hover:text-accent",
+  outline:
+    "border border-border bg-card/80 text-foreground hover:border-accent hover:bg-accent-soft/40 hover:text-accent",
 };
 
 const sizeStyles: Record<NonNullable<ButtonProps["size"]>, string> = {
