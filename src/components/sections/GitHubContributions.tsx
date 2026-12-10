@@ -21,6 +21,10 @@ export function GitHubContributions() {
     () => {
       registerScrollTrigger();
 
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+      }
+
       if (!calendarRef.current) return;
 
       gsap.fromTo(
@@ -43,20 +47,8 @@ export function GitHubContributions() {
   );
 
   const explicitTheme = {
-    light: [
-      "#e5e7eb",
-      "#818CF866",
-      "#818CF899",
-      "#818CF8CC",
-      "#818CF8",
-    ],
-    dark: [
-      "#374151",
-      "#818CF866",
-      "#818CF899",
-      "#818CF8CC",
-      "#818CF8",
-    ],
+    light: ["#e5e7eb", "#818CF866", "#818CF899", "#818CF8CC", "#818CF8"],
+    dark: ["#374151", "#818CF866", "#818CF899", "#818CF8CC", "#818CF8"],
   };
 
   return (
@@ -92,17 +84,22 @@ export function GitHubContributions() {
 
         <div
           ref={calendarRef}
-          className="flex justify-center rounded-2xl border border-border bg-card p-4 sm:p-6 w-full overflow-hidden"
+          className="flex w-full justify-center overflow-hidden rounded-2xl border border-border bg-card p-4 sm:p-6"
         >
-          <div className="w-fit mx-auto max-w-full [&_article]:w-full [&_svg]:!w-full [&_svg]:!h-auto [&_svg]:!max-w-full">
-            {mounted && (
+          <div className="mx-auto min-h-[168px] w-fit max-w-full [&_article]:w-full [&_svg]:!h-auto [&_svg]:!w-full [&_svg]:!max-w-full">
+            {mounted ? (
               <GitHubCalendar
-                username="sharma151"
+                username={siteConfig.githubUsername}
                 colorScheme={resolvedTheme === "dark" ? "dark" : "light"}
                 theme={explicitTheme}
                 fontSize={12}
                 blockSize={12}
                 blockMargin={4}
+              />
+            ) : (
+              <div
+                className="h-[168px] w-[720px] max-w-full animate-pulse rounded-lg bg-muted/40"
+                aria-hidden="true"
               />
             )}
           </div>

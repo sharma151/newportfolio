@@ -4,115 +4,139 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useEffect, useRef, useState } from "react";
 
+type CursorMode = "default" | "interactive" | "image";
+
 export function CustomCursor() {
   const cursorRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
-  const [isTouchDevice, setIsTouchDevice] = useState(false);
+  const [enabled, setEnabled] = useState(false);
+  const [mode, setMode] = useState<CursorMode>("default");
 
   useEffect(() => {
-    setIsTouchDevice(window.matchMedia("(pointer: coarse)").matches);
+    const isFinePointer = window.matchMedia("(pointer: fine)").matches;
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    setEnabled(isFinePointer && !prefersReducedMotion);
   }, []);
 
   useGSAP(
     () => {
-      if (isTouchDevice) return;
+      if (!enabled) return;
 
       const cursor = cursorRef.current;
       const ring = ringRef.current;
       if (!cursor || !ring) return;
 
+      const moveRingX = gsap.quickTo(ring, "x", {
+        duration: 0.18,
+        ease: "power3.out",
+      });
+      const moveRingY = gsap.quickTo(ring, "y", {
+        duration: 0.18,
+        ease: "power3.out",
+      });
+
       const onMouseMove = (e: MouseEvent) => {
-        gsap.to(cursor, {
-          x: e.clientX,
-          y: e.clientY,
-          duration: 0.1,
-          ease: "power2.out",
-        });
-        gsap.to(ring, {
-          x: e.clientX,
-          y: e.clientY,
-          duration: 0.35,
-          ease: "power2.out",
-        });
+        gsap.set(cursor, { x: e.clientX, y: e.clientY });
+        moveRingX(e.clientX);
+        moveRingY(e.clientY);
       };
 
-      const onMouseEnterInteractive = () => {
-        gsap.to(ring, {
-          scale: 2,
-          borderColor: "rgb(var(--accent))",
-          duration: 0.3,
-          ease: "power2.out",
-        });
-        gsap.to(cursor, {
-          scale: 0.5,
-          duration: 0.3,
-          ease: "power2.out",
-        });
+      const onMouseOver = (e: MouseEvent) => {
+        const target = e.target as HTMLElement | null;
+        if (!target) return;
+
+        if (target.closest('img, [data-cursor="image"]')) {
+          setMode("image");
+          return;
+        }
+
+        if (
+          target.closest(
+            '[data-cursor="interactive"], a, button, [role="button"], input, textarea'
+          )
+        ) {
+          setMode("interactive");
+          return;
+        }
+
+        setMode("default");
       };
 
-      const onMouseLeaveInteractive = () => {
-        gsap.to(ring, {
-          scale: 1,
-          borderColor: "rgb(var(--foreground) / 0.3)",
-          duration: 0.3,
-          ease: "power2.out",
-        });
-        gsap.to(cursor, {
-          scale: 1,
-          duration: 0.3,
-          ease: "power2.out",
-        });
+      const onMouseLeaveWindow = () => {
+        gsap.to([cursor, ring], { opacity: 0, duration: 0.2 });
       };
 
-      window.addEventListener("mousemove", onMouseMove);
+      const onMouseEnterWindow = () => {
+        gsap.to([cursor, ring], { opacity: 1, duration: 0.2 });
+      };
 
-      const interactiveElements = document.querySelectorAll(
-        '[data-cursor="interactive"], a, button, [role="button"]'
-      );
-
-      interactiveElements.forEach((el) => {
-        el.addEventListener("mouseenter", onMouseEnterInteractive);
-        el.addEventListener("mouseleave", onMouseLeaveInteractive);
-      });
-
-      const observer = new MutationObserver(() => {
-        const newElements = document.querySelectorAll(
-          '[data-cursor="interactive"], a, button, [role="button"]'
-        );
-        newElements.forEach((el) => {
-          el.removeEventListener("mouseenter", onMouseEnterInteractive);
-          el.removeEventListener("mouseleave", onMouseLeaveInteractive);
-          el.addEventListener("mouseenter", onMouseEnterInteractive);
-          el.addEventListener("mouseleave", onMouseLeaveInteractive);
-        });
-      });
-
-      observer.observe(document.body, { childList: true, subtree: true });
+      window.addEventListener("mousemove", onMouseMove, { passive: true });
+      document.addEventListener("mouseover", onMouseOver, { passive: true });
+      document.addEventListener("mouseleave", onMouseLeaveWindow);
+      document.addEventListener("mouseenter", onMouseEnterWindow);
 
       return () => {
         window.removeEventListener("mousemove", onMouseMove);
-        interactiveElements.forEach((el) => {
-          el.removeEventListener("mouseenter", onMouseEnterInteractive);
-          el.removeEventListener("mouseleave", onMouseLeaveInteractive);
-        });
-        observer.disconnect();
+        document.removeEventListener("mouseover", onMouseOver);
+        document.removeEventListener("mouseleave", onMouseLeaveWindow);
+        document.removeEventListener("mouseenter", onMouseEnterWindow);
       };
     },
-    { dependencies: [isTouchDevice] }
+    { dependencies: [enabled] }
   );
 
-  if (isTouchDevice) return null;
+  if (!enabled) return null;
 
   return (
     <>
       <div
         ref={cursorRef}
-        className="pointer-events-none fixed left-0 top-0 z-[9999] h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground mix-blend-difference"
+        className="pointer-events-none fixed left-0 top-0 z-[9999] -translate-x-1/2 -translate-y-1/2 rounded-full transition-[width,height,background-color] duration-150"
+        style={{
+          width:
+            mode === "image" ? "10px" : mode === "interactive" ? "6px" : "8px",
+          height:
+            mode === "image" ? "10px" : mode === "interactive" ? "6px" : "8px",
+          backgroundColor:
+            mode === "image"
+              ? "rgb(var(--cursor-image-fg))"
+              : mode === "interactive"
+                ? "rgb(var(--cursor-active))"
+                : "rgb(var(--cursor-dot))",
+        }}
         aria-hidden="true"
       />
       <div
         ref={ringRef}
-        className="pointer-events-none fixed left-0 top-0 z-[9998] h-10 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full border border-foreground/30"
+        className="pointer-events-none fixed left-0 top-0 z-[9998] flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border transition-[width,height,border-color,background-color] duration-200"
+        style={{
+          width:
+            mode === "image"
+              ? "56px"
+              : mode === "interactive"
+                ? "48px"
+                : "36px",
+          height:
+            mode === "image"
+              ? "56px"
+              : mode === "interactive"
+                ? "48px"
+                : "36px",
+          borderColor:
+            mode === "image"
+              ? "rgb(var(--cursor-image-bg))"
+              : mode === "interactive"
+                ? "rgb(var(--cursor-active))"
+                : "rgb(var(--cursor-ring) / 0.45)",
+          backgroundColor:
+            mode === "image"
+              ? "rgb(var(--cursor-image-bg) / 0.2)"
+              : mode === "interactive"
+                ? "rgb(var(--cursor-active) / 0.08)"
+                : "transparent",
+        }}
         aria-hidden="true"
       />
     </>

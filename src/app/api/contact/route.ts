@@ -59,8 +59,8 @@ export async function POST(request: Request) {
       const errorText = await response.text();
       console.error("EmailJS Error:", errorText);
       return NextResponse.json(
-        { error: `EmailJS Error: ${errorText}` },
-        { status: response.status }
+        { error: "Unable to send message right now. Please try again later." },
+        { status: 502 }
       );
     }
 

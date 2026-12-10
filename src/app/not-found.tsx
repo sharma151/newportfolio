@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/Button";
+import { buttonVariants } from "@/components/ui/Button";
 
 export default function NotFound() {
   return (
@@ -161,10 +161,14 @@ export default function NotFound() {
         temporarily hiding in another dimension.
       </p>
       <div className="mt-5">
-        <Link href="/" data-cursor="interactive">
-          <Button size="lg" className="shadow-sm transition-all hover:shadow">
-            Back to Home
-          </Button>
+        <Link
+          href="/"
+          className={buttonVariants({
+            size: "lg",
+            className: "shadow-sm transition-all hover:shadow",
+          })}
+        >
+          Back to Home
         </Link>
       </div>
     </div>

@@ -22,6 +22,7 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.siteUrl),
   title: {
     default: `${siteConfig.name} — ${siteConfig.title}`,
     template: `%s | ${siteConfig.name}`,
@@ -33,7 +34,6 @@ export const metadata: Metadata = {
     "React",
     "Next.js",
     "TypeScript",
-    "GSAP",
     "web development",
   ],
   authors: [{ name: siteConfig.name }],
@@ -43,11 +43,18 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     title: `${siteConfig.name} — ${siteConfig.title}`,
     description: siteConfig.tagline,
+    images: [
+      {
+        url: siteConfig.profileImage, // TODO: Replace with dedicated 1200x630 /og-image.png
+        alt: `${siteConfig.name} — ${siteConfig.title}`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${siteConfig.name} — ${siteConfig.title}`,
     description: siteConfig.tagline,
+    images: [siteConfig.profileImage],
   },
   robots: {
     index: true,

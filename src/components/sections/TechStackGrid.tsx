@@ -26,19 +26,26 @@ function MagneticBadge({ badge, index }: MagneticBadgeProps) {
       const el = badgeRef.current;
       if (!floatEl || !el) return;
 
-      const floatDuration = 2.8 + (index % 4) * 0.4;
-      const floatDelay = index * 0.15;
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
 
-      gsap.to(floatEl, {
-        y: "+=6",
-        duration: floatDuration,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-        delay: floatDelay,
-      });
+      if (!prefersReducedMotion) {
+        const floatDuration = 2.8 + (index % 4) * 0.4;
+        const floatDelay = index * 0.15;
+
+        gsap.to(floatEl, {
+          y: "+=6",
+          duration: floatDuration,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+          delay: floatDelay,
+        });
+      }
 
       const handleMouseMove = (e: MouseEvent) => {
+        if (prefersReducedMotion) return;
         const rect = el.getBoundingClientRect();
         const x = e.clientX - rect.left - rect.width / 2;
         const y = e.clientY - rect.top - rect.height / 2;
@@ -53,6 +60,7 @@ function MagneticBadge({ badge, index }: MagneticBadgeProps) {
       };
 
       const handleMouseLeave = () => {
+        if (prefersReducedMotion) return;
         gsap.to(el, {
           x: 0,
           y: 0,
@@ -80,13 +88,12 @@ function MagneticBadge({ badge, index }: MagneticBadgeProps) {
         transform: `rotate(${badge.rotate}deg) translateY(${badge.offsetY}px)`,
       }}
     >
-      <div ref={badgeRef} data-tech-badge data-cursor="interactive">
+      <div ref={badgeRef} data-tech-badge>
         <span
-          className="inline-flex items-center gap-2.5 rounded-full border px-5 py-2.5 backdrop-blur-md transition-shadow duration-300 hover:brightness-110"
+          className="inline-flex items-center gap-2.5 rounded-full border bg-card/85 px-5 py-2.5 shadow-sm backdrop-blur-md transition-all duration-300 hover:scale-105 hover:brightness-105 dark:bg-white/[0.04] dark:shadow-none"
           style={{
             borderColor: `${brand.color}55`,
-            backgroundColor: "rgba(255, 255, 255, 0.04)",
-            boxShadow: `0 0 24px ${brand.glow}, inset 0 1px 0 rgba(255,255,255,0.06)`,
+            boxShadow: `0 4px 20px ${brand.glow}`,
             color: brand.color,
           }}
         >
@@ -102,12 +109,16 @@ function MagneticBadge({ badge, index }: MagneticBadgeProps) {
 
 export function TechStackGrid() {
   const sectionRef = useRef<HTMLElement>(null);
-  const cloudRef = useRef<HTMLDivElement>(null);
+  const cloudRef = useRef<HTMLUListElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
       registerScrollTrigger();
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+      }
 
       gsapShared.fromTo(
         headerRef.current?.children ?? [],
@@ -164,7 +175,7 @@ export function TechStackGrid() {
       <div className="relative z-10 mx-auto max-w-5xl">
         <div ref={headerRef} className="mb-20 text-center">
           <p className="text-xs font-medium uppercase tracking-[0.25em] text-accent/80">
-            Tools & Technologies
+            Tools &amp; Technologies
           </p>
           <h2
             id="tech-stack-heading"
@@ -177,18 +188,17 @@ export function TechStackGrid() {
           </p>
         </div>
 
-        <div
+        <ul
           ref={cloudRef}
           className="flex flex-wrap items-center justify-center gap-x-5 gap-y-5 sm:gap-x-6 sm:gap-y-6"
-          role="list"
           aria-label="Technology stack"
         >
           {techBadges.map((badge, index) => (
-            <div key={badge.name} role="listitem">
+            <li key={badge.name}>
               <MagneticBadge badge={badge} index={index} />
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

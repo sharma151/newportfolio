@@ -62,7 +62,9 @@ export function Navbar() {
     if (!indicator || !nav) return;
 
     // Find the active link within the desktop nav
-    const activeLink = nav.querySelector(`div.relative > a[aria-current="page"]`) as HTMLElement;
+    const activeLink = nav.querySelector(
+      `div.relative > a[aria-current="page"]`
+    ) as HTMLElement;
 
     if (activeLink) {
       gsap.to(indicator, {
@@ -110,7 +112,10 @@ export function Navbar() {
           SS<span className="text-accent">.</span>
         </Link>
 
-        <div className="relative hidden items-center gap-1 md:flex" onMouseLeave={resetIndicator}>
+        <div
+          className="relative hidden items-center gap-1 md:flex"
+          onMouseLeave={resetIndicator}
+        >
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -154,11 +159,8 @@ export function Navbar() {
           )}
 
           <Link
-            href={`https://wa.me/${siteConfig.whatsappNumber}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-cursor="interactive"
-            className="hidden rounded-full bg-foreground px-5 py-2 text-sm font-medium text-background transition-opacity hover:opacity-90 sm:inline-flex"
+            href="/#contact"
+            className="hidden rounded-full bg-foreground px-5 py-2 text-sm font-medium text-background transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:inline-flex"
           >
             Let&apos;s Talk
           </Link>

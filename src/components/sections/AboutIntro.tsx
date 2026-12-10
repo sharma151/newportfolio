@@ -6,7 +6,11 @@ import { useRef } from "react";
 import { siteConfig } from "@/data/portfolioData";
 import { gsap, registerScrollTrigger } from "@/hooks/useScrollTrigger";
 
-export function AboutIntro() {
+interface AboutIntroProps {
+  headingAs?: "h1" | "h2";
+}
+
+export function AboutIntro({ headingAs: Heading = "h1" }: AboutIntroProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
@@ -49,13 +53,13 @@ export function AboutIntro() {
           <p className="text-sm font-medium uppercase tracking-[0.2em] text-accent">
             About
           </p>
-          <h1
+          <Heading
             id="about-intro-heading"
             className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl"
           >
             Building digital experiences that{" "}
             <span className="gradient-text">inspire</span>
-          </h1>
+          </Heading>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
             I&apos;m {siteConfig.name}, a {siteConfig.title.toLowerCase()} based
             in {siteConfig.location}. With over 2 years of experience, I
@@ -75,6 +79,7 @@ export function AboutIntro() {
         {/* Removed unnecessary inner flex row wrapper for desktop view to prevent centering issues */}
         <div
           ref={imageRef}
+          data-cursor="image"
           className="relative mx-auto aspect-square w-full max-w-[200px] overflow-hidden rounded-full md:max-w-[350px]"
         >
           <Image

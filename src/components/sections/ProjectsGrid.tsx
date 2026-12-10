@@ -4,14 +4,9 @@ import { useGSAP } from "@gsap/react";
 import { ArrowUpRight, ChevronDown, Check } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useRef, useState, useEffect } from "react";
 import { Badge } from "@/components/ui/Badge";
-import {
-  type ProjectItem,
-  projectCategories,
-  projects,
-} from "@/data/portfolioData";
+import { projectCategories, projects } from "@/data/portfolioData";
 import {
   gsap,
   registerScrollTrigger,
@@ -25,7 +20,6 @@ export function ProjectsGrid() {
   const dropdownRef = useRef<HTMLDivElement>(null);
   const [activeCategory, setActiveCategory] = useState("All");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const router = useRouter();
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -36,8 +30,17 @@ export function ProjectsGrid() {
         setIsDropdownOpen(false);
       }
     };
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsDropdownOpen(false);
+      }
+    };
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
   }, []);
 
   const filteredProjects =
@@ -62,6 +65,9 @@ export function ProjectsGrid() {
   );
 
   const animateCards = () => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
     const cards = gridRef.current?.querySelectorAll("[data-project-item]");
     if (!cards) return;
 
@@ -77,44 +83,6 @@ export function ProjectsGrid() {
         ease: "power3.out",
       }
     );
-  };
-
-  const handleProjectClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    project: ProjectItem
-  ) => {
-    e.preventDefault();
-    const card = e.currentTarget;
-    const rect = card.getBoundingClientRect();
-
-    const clone = card.cloneNode(true) as HTMLElement;
-    clone.style.position = "fixed";
-    clone.style.top = `${rect.top}px`;
-    clone.style.left = `${rect.left}px`;
-    clone.style.width = `${rect.width}px`;
-    clone.style.height = `${rect.height}px`;
-    clone.style.zIndex = "9999";
-    clone.style.pointerEvents = "none";
-    document.body.appendChild(clone);
-
-    gsap.to(clone, {
-      top: 0,
-      left: 0,
-      width: window.innerWidth,
-      height: window.innerHeight,
-      borderRadius: 0,
-      duration: 0.6,
-      ease: "power3.inOut",
-      onComplete: () => {
-        document.body.removeChild(clone);
-        router.push(`/projects/${project.id}`);
-      },
-    });
-
-    gsap.to(card, {
-      opacity: 0,
-      duration: 0.3,
-    });
   };
 
   return (
@@ -139,7 +107,7 @@ export function ProjectsGrid() {
         <div className="relative mb-12 w-full max-w-[280px]" ref={dropdownRef}>
           <button
             type="button"
-            className="flex w-full items-center justify-between rounded-xl border border-border/40 bg-card/40 px-5 py-3 text-sm font-medium shadow-sm transition-all hover:border-border/80 hover:bg-card focus:outline-none"
+            className="flex w-full items-center justify-between rounded-xl border border-border/40 bg-card/40 px-5 py-3 text-sm font-medium shadow-sm transition-all hover:border-border/80 hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             onClick={() => setIsDropdownOpen(!isDropdownOpen)}
             aria-haspopup="listbox"
             aria-expanded={isDropdownOpen}
@@ -194,19 +162,21 @@ export function ProjectsGrid() {
         <div
           ref={gridRef}
           className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3"
-          role="tabpanel"
+          role="region"
+          aria-label="Filtered projects"
         >
           {filteredProjects.map((project) => (
             <Link
               key={project.id}
               href={`/projects/${project.id}`}
-              data-cursor="interactive"
               data-project-item
-              onClick={(e) => handleProjectClick(e, project)}
-              className="group overflow-hidden rounded-2xl border border-border bg-card transition-all duration-500 hover:border-accent/30 hover:shadow-xl hover:shadow-accent/5"
+              className="group overflow-hidden rounded-2xl border border-border bg-card transition-all duration-500 hover:border-accent/30 hover:shadow-xl hover:shadow-accent/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               aria-label={`View project: ${project.title}`}
             >
-              <div className="relative aspect-[16/10] overflow-hidden">
+              <div
+                data-cursor="image"
+                className="relative aspect-[16/10] overflow-hidden"
+              >
                 <Image
                   src={project.image}
                   alt={project.title}
