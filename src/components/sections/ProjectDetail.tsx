@@ -9,12 +9,14 @@ import {
   KeyRound,
   Layers,
   Target,
+  ZoomIn,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { buttonVariants } from "@/components/ui/Button";
+import { ImagePreviewModal } from "@/components/ui/ImagePreviewModal";
 import { GitHubIcon } from "@/components/ui/SocialIcons";
 import { type ProjectItem } from "@/data/portfolioData";
 import { gsap, registerScrollTrigger } from "@/hooks/useScrollTrigger";
@@ -27,6 +29,16 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const [previewIndex, setPreviewIndex] = useState(0);
+
+  const viewableScreenshots = useMemo(
+    () =>
+      (project.screenshots ?? []).filter(
+        (shot) => !shot.src.includes("placeholder-")
+      ),
+    [project.screenshots]
+  );
 
   useGSAP(
     () => {
@@ -254,10 +266,14 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
               <div className="mt-6 grid gap-6 sm:grid-cols-2">
                 {project.screenshots.map((shot, index) => {
                   const isMissingAsset = shot.src.includes("placeholder-");
+                  const viewableIdx = viewableScreenshots.findIndex(
+                    (s) => s.src === shot.src && s.alt === shot.alt
+                  );
+
                   return (
                     <figure
                       key={`${shot.alt}-${index}`}
-                      className="overflow-hidden rounded-2xl border border-border bg-card"
+                      className="overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:border-accent/40 hover:shadow-lg hover:shadow-accent/10"
                     >
                       {isMissingAsset ? (
                         <div className="flex aspect-video flex-col items-center justify-center border-b border-dashed border-border bg-muted/40 p-6 text-center">
@@ -273,15 +289,33 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
                           </p>
                         </div>
                       ) : (
-                        <div className="relative aspect-video overflow-hidden bg-muted">
+                        <button
+                          type="button"
+                          data-cursor="image"
+                          onClick={() => {
+                            setPreviewIndex(Math.max(0, viewableIdx));
+                            setPreviewOpen(true);
+                          }}
+                          aria-label={`View full size: ${shot.alt}`}
+                          className="group relative block aspect-video w-full overflow-hidden bg-muted text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        >
                           <Image
                             src={shot.src}
                             alt={shot.alt}
                             fill
-                            className="object-cover"
+                            className="object-cover transition-transform duration-500 ease-premium group-hover:scale-105"
                             sizes="(max-width: 640px) 100vw, 50vw"
                           />
-                        </div>
+                          <div className="absolute inset-0 flex items-center justify-center bg-zinc-950/45 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-zinc-950/80 px-4 py-2 text-xs font-medium text-white backdrop-blur-sm">
+                              <ZoomIn
+                                className="h-3.5 w-3.5"
+                                aria-hidden="true"
+                              />
+                              View Full Size
+                            </span>
+                          </div>
+                        </button>
                       )}
                       {shot.caption && (
                         <figcaption className="px-4 py-3 text-xs text-muted-foreground">
@@ -292,6 +326,13 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
                   );
                 })}
               </div>
+
+              <ImagePreviewModal
+                images={viewableScreenshots}
+                initialIndex={previewIndex}
+                open={previewOpen}
+                onClose={() => setPreviewOpen(false)}
+              />
             </section>
           )}
         </div>
