@@ -174,19 +174,31 @@ export const projects: ProjectItem[] = [
       "Delivered type-safe navigation and synchronized server-state caching with TanStack Router and TanStack Query across data-intensive views.",
     ],
     demoCredentials: {
-      note: "Staging portal requires authentication. [TODO: Add guest demo credentials if available, or refer to screenshots below.]",
+      note: "Staging portal requires authentication.",
     },
     screenshots: [
       {
-        src: "/Projects-img/AIN.avif",
+        src: "/Projects-img/ain-img-1.avif",
         alt: "AIN dashboard overview",
-        caption: "[TODO: Replace with annotated dashboard screenshot]",
+        // caption: "[TODO: Replace with annotated dashboard screenshot]",
         isPlaceholder: true,
       },
       {
-        src: "/Projects-img/AIN.avif",
+        src: "/Projects-img/ain-img-2.avif",
         alt: "AIN provincial Leaflet map and analytics",
-        caption: "[TODO: Add geospatial map & Recharts view screenshot]",
+        // caption: "[TODO: Add geospatial map & Recharts view screenshot]",
+        isPlaceholder: true,
+      },
+      {
+        src: "/Projects-img/ain-img-3.avif",
+        alt: "AIN provincial Leaflet map and analytics",
+        // caption: "[TODO: Add geospatial map & Recharts view screenshot]",
+        isPlaceholder: true,
+      },
+      {
+        src: "/Projects-img/ain-img-4.avif",
+        alt: "AIN provincial Leaflet map and analytics",
+        // caption: "[TODO: Add geospatial map & Recharts view screenshot]",
         isPlaceholder: true,
       },
     ],
@@ -226,19 +238,19 @@ export const projects: ProjectItem[] = [
       "Supported real-time situational awareness workflows for Tribhuvan International Airport (TIA) and regional airports across Nepal.",
     ],
     demoCredentials: {
-      note: "Production aviation portal is access-restricted. [TODO: Add non-sensitive screenshots or short video walkthrough link.]",
+      note: "Production aviation portal is access-restricted.",
     },
     screenshots: [
       {
-        src: "/Projects-img/ATFM-A-CDM-cover.avif",
+        src: "/Projects-img/atfm-img-1.avif",
         alt: "ATFM live flight operations interface",
-        caption: "[TODO: Add live flight schedule & SSE stream screenshot]",
+        // caption: "live flight schedule & SSE stream screenshot",
         isPlaceholder: true,
       },
       {
-        src: "/Projects-img/ATFM-A-CDM-cover.avif",
+        src: "/Projects-img/atfm-img-2.avif",
         alt: "ATFM Ground Delay Program analytics",
-        caption: "[TODO: Add GDP timeline / Recharts visualization screenshot]",
+        // caption: "GDP timeline / Recharts visualization screenshot",
         isPlaceholder: true,
       },
     ],
@@ -283,19 +295,31 @@ export const projects: ProjectItem[] = [
       "Reduced cross-feature coupling by isolating domain modules in Feature-Sliced Design and separating server cache (TanStack Query) from UI state (Zustand).",
     ],
     demoCredentials: {
-      note: "Enterprise governance portal requires assigned credentials. [TODO: Add guest login or annotated walkthrough screenshots.]",
+      note: "Enterprise governance portal requires assigned credentials. ",
     },
     screenshots: [
       {
-        src: "/Projects-img/plgsp-mis-cover.avif",
+        src: "/Projects-img/plgsp-img-1.avif",
         alt: "PLGSP MIS dashboard and results framework",
-        caption: "[TODO: Add RBAC / Results Framework screenshot]",
+        // caption: "[TODO: Add RBAC / Results Framework screenshot]",
         isPlaceholder: true,
       },
       {
-        src: "/Projects-img/plgsp-mis-cover.avif",
+        src: "/Projects-img/plgsp-img-2.avif",
         alt: "PLGSP MIS dynamic form builder",
-        caption: "[TODO: Add dynamic Zod form-builder screenshot]",
+        // caption: "[TODO: Add dynamic Zod form-builder screenshot]",
+        isPlaceholder: true,
+      },
+      {
+        src: "/Projects-img/plgsp-img-3.avif",
+        alt: "PLGSP MIS dynamic form builder",
+        // caption: "[TODO: Add dynamic Zod form-builder screenshot]",
+        isPlaceholder: true,
+      },
+      {
+        src: "/Projects-img/plgsp-img-4.avif",
+        alt: "PLGSP MIS dynamic form builder",
+        // caption: "[TODO: Add dynamic Zod form-builder screenshot]",
         isPlaceholder: true,
       },
     ],
